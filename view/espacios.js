@@ -212,7 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    form.addEventListener('submit', (evento) => { evento.preventDefault(); cargarEspacios(); });
+    form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    cargarEspacios().catch(() => {
+        mensaje('No se pudieron cargar los espacios. Inténtalo de nuevo.', true);
+        reintentar.hidden = false;
+    });
+});
     form.addEventListener('reset', () => setTimeout(cargarEspacios, 0));
     reintentar.addEventListener('click', cargarEspacios);
     cargarEspacios();
