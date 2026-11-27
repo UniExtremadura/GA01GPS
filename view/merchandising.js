@@ -139,5 +139,11 @@
   document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => { ++ultimoDetalle; });
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  loadProducts();
+  loadProducts().catch(() => {
+    status.classList.add('error');
+    status.textContent =
+        'No se pudo cargar el catálogo. Pulsa Reintentar.';
+    actualizar.textContent = 'Reintentar';
+    actualizar.disabled = false;
+});
 })();
