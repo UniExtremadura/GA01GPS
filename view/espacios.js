@@ -219,7 +219,13 @@ document.addEventListener('DOMContentLoaded', () => {
         reintentar.hidden = false;
     });
 });
-    form.addEventListener('reset', () => setTimeout(cargarEspacios, 0));
-    reintentar.addEventListener('click', cargarEspacios);
-    cargarEspacios();
+    function cargarEspaciosSeguro() {
+    cargarEspacios().catch(() => {
+        mensaje('No se pudieron cargar los espacios. Inténtalo de nuevo.', true);
+        reintentar.hidden = false;
+    });
+}
+form.addEventListener('reset', () => setTimeout(cargarEspaciosSeguro, 0));
+reintentar.addEventListener('click', cargarEspaciosSeguro);
+cargarEspaciosSeguro();
 });
