@@ -124,7 +124,12 @@ document.addEventListener('DOMContentLoaded', () => {
     consultar.addEventListener('click', () => tramitarReserva(false));
     reservaForm.addEventListener('submit', (evento) => {
         evento.preventDefault();
-        if (!confirmar.disabled) tramitarReserva(true);
+        if (!confirmar.disabled) {
+    tramitarReserva(true).catch(() => {
+        estadoReserva.textContent =
+            'No se pudo completar la reserva. Inténtalo de nuevo.';
+    });
+}
     });
     cerrar.addEventListener('click', () => reservaDialogo.close());
     reservaDialogo.addEventListener('cancel', (evento) => {
