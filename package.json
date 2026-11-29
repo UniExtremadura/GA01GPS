@@ -1,0 +1,13 @@
+{
+  "name": "ga01gps-frontend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests-js/frontend.test.cjs",
+    "test:coverage": "c8 --all --include=view/espacios.js --include=view/merchandising.js --reporter=text --reporter=lcov npm test"
+  },
+  "devDependencies": {
+    "c8": "9.1.0",
+    "jsdom": "29.1.1"
+  }
+}
