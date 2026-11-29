@@ -36,6 +36,18 @@ jobs:
             https://sonarcloud.io/api/authentication/validate
           echo
 
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias de tests
+        run: npm ci --ignore-scripts
+
+      - name: Ejecutar tests con cobertura
+        run: npm run test:coverage
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         env:
